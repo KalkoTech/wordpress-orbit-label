@@ -394,21 +394,36 @@
     let resizeTimeout;
     let lastWidth = window.innerWidth;
     let lastHeight = window.innerHeight;
+    let lastOrientation = window.innerHeight > window.innerWidth ? 'portrait' : 'landscape';
     
     const handleResize = () => {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(() => {
         const currentWidth = window.innerWidth;
         const currentHeight = window.innerHeight;
+        const currentOrientation = currentHeight > currentWidth ? 'portrait' : 'landscape';
+        
+        // Check of oriëntatie is veranderd
+        const orientationChanged = lastOrientation !== currentOrientation;
         
         // Check of er daadwerkelijk iets veranderd is (Safari fix)
         if (currentWidth !== lastWidth || currentHeight !== lastHeight) {
           lastWidth = currentWidth;
           lastHeight = currentHeight;
+          lastOrientation = currentOrientation;
           
           adjustContainerHeight();
           
-          if (started) {
+          // Bij oriëntatie wijziging: reset en herstart animatie
+          if (orientationChanged && started) {
+            resetLabels();
+            isAnimating = false;
+            setTimeout(() => {
+              if (started) {
+                animateOrbit();
+              }
+            }, 300);
+          } else if (started) {
             repositionVisibleLabels();
           }
         }
