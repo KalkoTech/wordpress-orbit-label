@@ -21,15 +21,53 @@ Een dynamische label animatie voor WordPress waarbij labels in een cirkel/ellips
 - `label-orbit.css` - Styling en responsive breakpoints
 - `index.html` - Voorbeeld implementatie met twee orbits
 
-## Implementatie
+## WordPress Implementatie
 
-### HTML Structuur
+### Stap 1: CSS en JavaScript toevoegen
+
+1. Ga naar WordPress Dashboard
+2. Ga naar **Weergave** → **Aanpassen** (of **Appearance** → **Customize**)
+3. Klik op **Aangepaste code toevoegen** (Additional CSS)
+4. Plak de volledige inhoud van `label-orbit.css`
+5. Voor JavaScript:
+   - Ga naar **Weergave** → **Thema-bestandseditor** (Theme File Editor)
+   - OF gebruik een plugin zoals "Simple Custom CSS and JS"
+   - OF voeg toe via **Aanpassen** → **Aangepaste code** als je thema dit ondersteunt
+   - Plak de volledige inhoud van `label-orbit.js` in een custom JavaScript sectie
+
+### Stap 2: HTML Blok Toevoegen
+
+1. Maak een nieuwe pagina aan of bewerk een bestaande
+2. Klik op **+** om een nieuw blok toe te voegen
+3. Zoek naar **"Aangepaste HTML"** of **"Custom HTML"** blok
+4. Plak de volgende HTML structuur:
 
 ```html
 <div class="label-orbit">
   <div class="orbit-label">Label 1</div>
   <div class="orbit-label">Label 2</div>
   <div class="orbit-label">Label 3</div>
+  <!-- Voeg zoveel labels toe als je wilt -->
+</div>
+```
+
+### Stap 3: Meerdere Orbits (Optioneel)
+
+Je kunt meerdere orbit-secties toevoegen op dezelfde pagina. Voeg gewoon een nieuw Custom HTML blok toe met dezelfde structuur:
+
+```html
+<div class="label-orbit">
+  <div class="orbit-label">Principle 1</div>
+  <div class="orbit-label">Principle 2</div>
+  <!-- etc. -->
+</div>
+
+<!-- Optionele spacing tussen orbits -->
+<div style="margin: 80px 0;"></div>
+
+<div class="label-orbit">
+  <div class="orbit-label">Method 1</div>
+  <div class="orbit-label">Method 2</div>
   <!-- etc. -->
 </div>
 ```
