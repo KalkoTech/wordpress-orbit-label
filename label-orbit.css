@@ -1,0 +1,102 @@
+.label-orbit {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1 / 1;
+  max-height: 600px;
+  margin: 0 auto;
+  overflow: visible;
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+}
+
+@media (max-width: 768px) {
+  .label-orbit {
+    max-width: 450px;
+    max-height: 450px;
+    font-size: clamp(0.8125rem, 2.2vw, 0.9375rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .label-orbit {
+    max-width: min(350px, 85vw);
+    max-height: min(400px, calc(60vh - 75px));
+    aspect-ratio: 1 / 1.15;
+    font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+  }
+}
+
+/* Landscape mode op mobiel/tablet */
+@media (max-height: 600px) and (orientation: landscape) {
+  .label-orbit {
+    max-width: min(750px, 92vw);
+    max-height: calc(85vh - 75px);
+    aspect-ratio: 2 / 1;
+    font-size: clamp(0.75rem, 2vw, 0.875rem);
+  }
+}
+
+@supports not (aspect-ratio: 1 / 1) {
+  .label-orbit {
+    height: 600px;
+  }
+  
+  @media (max-width: 768px) {
+    .label-orbit {
+      height: 450px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .label-orbit {
+      height: min(300px, calc(70vh - 75px));
+    }
+  }
+  
+  @media (max-height: 600px) and (orientation: landscape) {
+    .label-orbit {
+      height: calc(85vh - 75px);
+    }
+  }
+}
+
+.orbit-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--wp-label-blue);
+  color: white;
+  padding: 0.7em 1.1em;
+  border-radius: 50px;
+  border: 2px solid white;
+  font-family: 'Manrope', sans-serif;
+  font-weight: bold;
+  font-size: 1em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: all 1.0s ease;
+  pointer-events: none;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 15em;
+  z-index: 1;
+}
+
+@media (max-width: 480px) {
+  .orbit-label {
+    padding: 0.55em 0.9em;
+    border-width: 1px;
+    max-width: 12em;
+    line-height: 1.2;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .orbit-label {
+    padding: 0.6em 1em;
+    border-width: 1px;
+    max-width: 14em;
+  }
+}

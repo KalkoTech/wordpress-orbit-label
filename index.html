@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Familie Focus - Orbit Animatie Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="label-orbit.css" />
+    <style>
+      :root {
+        --wp-label-blue: #2196f3;
+        --ff-primary: #1a4d7a;
+        --ff-secondary: #4a90c8;
+        --ff-accent: #f0f4f8;
+        --ff-text: #333333;
+        --ff-light: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background-color: var(--ff-light);
+        color: var(--ff-text);
+        line-height: 1.6;
+      }
+
+      /* Header */
+      .site-header {
+        background-color: var(--ff-primary);
+        color: var(--ff-light);
+        padding: 20px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .site-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--ff-light);
+      }
+
+      .site-tagline {
+        font-size: 0.95rem;
+        opacity: 0.9;
+        margin-top: 5px;
+        font-weight: 400;
+      }
+
+      /* Navigation */
+      nav {
+        display: flex;
+        gap: 30px;
+      }
+
+      nav a {
+        color: var(--ff-light);
+        text-decoration: none;
+        font-weight: 500;
+        transition: opacity 0.3s ease;
+      }
+
+      nav a:hover {
+        opacity: 0.8;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        background: linear-gradient(135deg, var(--ff-primary) 0%, var(--ff-secondary) 100%);
+        color: var(--ff-light);
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        font-weight: 400;
+      }
+
+      /* Main Content */
+      .main-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      /* Section Styling */
+      .content-section {
+        margin-bottom: 80px;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--ff-primary);
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .section-description {
+        font-size: 1.1rem;
+        color: var(--ff-text);
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      /* Orbit Section Spacing */
+      .orbit-section {
+        margin-bottom: 100px;
+      }
+
+      .label-orbit {
+        margin: 80px 0;
+      }
+
+      .label-orbit:first-of-type {
+        margin-top: 0;
+      }
+
+      .label-orbit:last-of-type {
+        margin-bottom: 0;
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--ff-primary);
+        color: var(--ff-light);
+        padding: 40px 20px 20px;
+        margin-top: 80px;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .footer-info {
+        margin-bottom: 20px;
+      }
+
+      .footer-info p {
+        margin: 5px 0;
+        opacity: 0.9;
+      }
+
+      .footer-copyright {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 20px;
+        margin-top: 20px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .hero-title {
+          font-size: 2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1rem;
+        }
+
+        .section-title {
+          font-size: 1.5rem;
+        }
+
+        .label-orbit {
+          margin: 60px 0;
+        }
+
+        .orbit-section {
+          margin-bottom: 60px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .site-title {
+          font-size: 1.5rem;
+        }
+
+        .hero-title {
+          font-size: 1.6rem;
+        }
+
+        .label-orbit {
+          margin: 50px 0;
+        }
+
+        .content-section {
+          margin-bottom: 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-content">
+        <div class="site-branding">
+          <h1 class="site-title">Familie Focus</h1>
+          <p class="site-tagline">Focus op herstel van familieverbindingen bij complexe echtscheidingen</p>
+        </div>
+        <nav>
+          <a href="#belangrijke-waarden">Onze Waarden</a>
+          <a href="#methodieken">Methodieken</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h2 class="hero-title">ONS DOEL</h2>
+        <p class="hero-subtitle">
+          Wij geloven dat herstel en groei binnen een gebroken gezin alleen mogelijk is,
+          als we het hele systeem zien – niet slechts de losse delen.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Belangrijke Waarden Section -->
+      <section id="belangrijke-waarden" class="content-section orbit-section">
+        <div class="section-header">
+          <h3 class="section-title">Wat vinden wij belangrijk</h3>
+          <p class="section-description">
+            Deze kernwaarden vormen de basis van onze aanpak en bepalen hoe wij met gezinnen werken.
+          </p>
+        </div>
+        
+        <div class="label-orbit">
+          <span class="orbit-label">Veiligheid</span>
+          <span class="orbit-label">Concretiseren</span>
+          <span class="orbit-label">Doen wat werkt</span>
+          <span class="orbit-label">Plan</span>
+          <span class="orbit-label">Maatwerk</span>
+          <span class="orbit-label">Normaliseren</span>
+          <span class="orbit-label">Afstemmen</span>
+          <span class="orbit-label">Regie</span>
+        </div>
+      </section>
+
+      <!-- Methodieken Section -->
+      <section id="methodieken" class="content-section orbit-section">
+        <div class="section-header">
+          <h3 class="section-title">Doen wat werkt</h3>
+          <p class="section-description">
+            We zetten diverse methodieken in om de beste resultaten te bereiken voor elk uniek gezin.
+          </p>
+        </div>
+        
+        <div class="label-orbit">
+          <span class="orbit-label">Schaalwandelen</span>
+          <span class="orbit-label">Spel</span>
+          <span class="orbit-label">(Opvoed) Opstelling</span>
+          <span class="orbit-label">5 talen van liefde</span>
+          <span class="orbit-label">Gesprek</span>
+          <span class="orbit-label">Systemisch</span>
+          <span class="orbit-label">Lichaamswerk</span>
+          <span class="orbit-label">Signs of Safety</span>
+          <span class="orbit-label">3 Huizen</span>
+          <span class="orbit-label">Genogram</span>
+          <span class="orbit-label">Narratief</span>
+        </div>
+      </section>
+
+      <!-- Doelen Section -->
+      <section class="content-section">
+        <div class="section-header">
+          <h3 class="section-title">Doelen</h3>
+          <p class="section-description">
+            Ieder gezinslid/familielid voelt zich <strong>Gehoord</strong> en <strong>Gezien</strong>
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="site-footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p><strong>Familie Focus</strong></p>
+          <p>📍 Stationsstraat 99, 9401 KV Assen</p>
+          <p>✉️ info@familiefocus.nl</p>
+        </div>
+        <div class="footer-copyright">
+          <p>© 2025 Familie Focus - Focus op herstel van familieverbindingen</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="label-orbit.js"></script>
+  </body>
+</html>
